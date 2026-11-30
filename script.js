@@ -105,4 +105,37 @@
     if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
   }, { passive: true });
   onScroll();
+
+  /* ---------- live site view counter ---------- */
+  const countEl = document.getElementById("view-count");
+  if (countEl) {
+    let shown = parseInt(countEl.textContent, 10) || 391;
+    const show = (n) => {
+      if (!Number.isFinite(n) || n === shown) return;
+      const from = shown, t0 = performance.now();
+      shown = n;
+      countEl.classList.add("bump");
+      const tick = (t) => {
+        const p = Math.min(1, (t - t0) / 700);
+        countEl.textContent = Math.round(from + (n - from) * p).toLocaleString("en-US");
+        if (p < 1) requestAnimationFrame(tick);
+        else setTimeout(() => countEl.classList.remove("bump"), 300);
+      };
+      requestAnimationFrame(tick);
+    };
+    const load = (method) =>
+      fetch("/api/views", { method, cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => d && show(d.views))
+        .catch(() => {});
+
+    // count one view per browser session, then keep it live
+    let counted = false;
+    try { counted = sessionStorage.getItem("sp-viewed") === "1"; } catch (e) {}
+    load(counted ? "GET" : "POST").then(() => {
+      try { sessionStorage.setItem("sp-viewed", "1"); } catch (e) {}
+    });
+    setInterval(() => { if (!document.hidden) load("GET"); }, 15000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) load("GET"); });
+  }
 })();

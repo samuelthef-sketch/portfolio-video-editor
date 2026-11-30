@@ -20,3 +20,14 @@ Static portfolio site (HTML + CSS + JS, no build step) for video editing, motion
 python3 -m http.server 8000
 ```
 then open http://localhost:8000
+
+## Live view counter
+The pill next to the name in the top bar shows total site views, starting at **391** (previous Behance views).
+It counts one view per visitor session and refreshes every 15 seconds.
+
+It's powered by `api/views.js` (a Vercel function) and needs a free Upstash Redis database:
+1. Vercel dashboard → your project → **Storage** → **Create Database** → **Upstash for Redis** (free plan).
+2. Connect it to this project (all environments). Vercel adds `KV_REST_API_URL` / `KV_REST_API_TOKEN` automatically.
+3. **Redeploy** (Deployments → ⋯ → Redeploy).
+
+Until storage is connected, the counter just shows 391.

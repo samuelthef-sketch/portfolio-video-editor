@@ -108,6 +108,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .topbar.is-hidden { transform: translate(-50%, -140%); opacity: 0; }
 .topbar__logo { font-family: var(--f-black); text-decoration: none; letter-spacing: .02em; font-size: 14px; }
 .topbar__logo span { color: var(--red); }
+.topbar__left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.views {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px 4px 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  font-family: var(--f-mono); font-size: 14px; font-weight: 700; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.views svg { width: 16px; height: 16px; opacity: .8; }
+.views__dot { width: 7px; height: 7px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61, 220, 132, .7); animation: live 2s infinite; }
+@keyframes live { 70% { box-shadow: 0 0 0 7px rgba(61, 220, 132, 0); } 100% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0); } }
+.views b { display: inline-block; transition: transform .3s var(--ease), color .3s; }
+.views b.bump { transform: translateY(-3px) scale(1.12); color: #3ddc84; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .topbar__nav { display: flex; align-items: center; gap: 4px; }
 .topbar__nav a { text-decoration: none; padding: 7px 12px; border-radius: 999px; opacity: .85; transition: background .2s, opacity .2s; }
 .topbar__nav a:hover { background: rgba(255, 255, 255, .1); opacity: 1; }
@@ -115,7 +129,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .topbar__nav .topbar__cta:hover { background: var(--red-deep); }
 @media (max-width: 520px) {
   .topbar__nav a:not(.topbar__cta):not([href="#work"]) { display: none; }
+  .topbar { gap: 8px; padding-left: 14px; }
+  .topbar__left { gap: 8px; }
+  .views { font-size: 13px; padding: 4px 8px 4px 7px; gap: 5px; }
+  .views svg { display: none; }
 }
+@media (max-width: 380px) { .topbar__nav a[href="#work"] { display: none; } }
 
 /* ---------- buttons ---------- */
 .btn {
